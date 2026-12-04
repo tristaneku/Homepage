@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { _ } from 'svelte-i18n';
 	import Github from '../links/github.svelte';
-	import Twitter from '../links/twitter.svelte';
 	import Section from '../section.svelte';
 	import Snake from '../snake.svelte';
 	import Email from '../links/email.svelte';
@@ -23,7 +22,6 @@
 
 		<div class="links-row">
 			<Github />
-			<Twitter />
 			<Email />
 		</div>
 	</div>
