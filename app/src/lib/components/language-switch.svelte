@@ -29,7 +29,6 @@
 <style>
 	.bar {
 		position: fixed;
-		z-index: 50;
 		top: 0;
 		left: 0;
 		padding: 20px;
@@ -47,7 +46,6 @@
 
 		button {
 			position: relative;
-			z-index: 1;
 			height: 28px;
 			width: 28px;
 			color: var(--cb);
