@@ -5,6 +5,7 @@
 	import * as Tone from 'tone';
 
 	let ending = false;
+	let starting = false;
 
 	let canvas: HTMLCanvasElement;
 
@@ -84,20 +85,20 @@
 
 		playSound('move');
 
-		if (!playing.value) {
-			playing.value = true;
-			setClock(10);
-		}
+		if (!playing.value) start();
 
 		pressable = false;
 	}
 
-	function onScroll() {
-		if (playing.value && !ending) {
-			ending = true;
-			pressable = false;
-			restart();
-		}
+	function start() {
+		if (playing.value || ending || starting) return;
+
+		playing.value = true;
+		setClock(10);
+
+		starting = true;
+		setTimeout(() => (starting = false), 1000);
+		window.scrollTo({ top: 0, behavior: 'smooth' });
 	}
 
 	function addScore() {
@@ -227,6 +228,7 @@
 
 	function reset() {
 		ending = false;
+		starting = false;
 		playing.value = false;
 		pressable = true;
 		score = 0;
@@ -251,6 +253,14 @@
 		clearInterval(clock);
 
 		setTimeout(() => restart(), 2000);
+	}
+
+	function stop() {
+		if (!playing.value || ending || starting) return;
+
+		ending = true;
+		pressable = false;
+		restart();
 	}
 
 	onMount(() => {
@@ -279,7 +289,7 @@
 	});
 </script>
 
-<svelte:window bind:innerWidth bind:innerHeight {onkeydown} onscroll={onScroll} onresize={reset} />
+<svelte:window bind:innerWidth bind:innerHeight {onkeydown} onscroll={stop} onresize={stop} onmousemove={stop} />
 
 <canvas bind:this={canvas} width={innerWidth} height={innerHeight}></canvas>
 
@@ -306,6 +316,7 @@
 		position: absolute;
 		inset: 0;
 		transition: opacity 0.4s ease 0.4s;
+		pointer-events: none;
 
 		@starting-style {
 			opacity: 0;
