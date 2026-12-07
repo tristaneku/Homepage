@@ -5,9 +5,9 @@
 	import StartSection from '#lib/components/sections/start-section.svelte';
 </script>
 
-<Scrollbar />
+<StartSection />
+<AboutSection />
 
 <LanguageSwitch />
 
-<StartSection />
-<AboutSection />
+<Scrollbar />

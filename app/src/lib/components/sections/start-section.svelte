@@ -6,6 +6,7 @@
 	import Email from '../links/email.svelte';
 	import TipCarousel from '../tip-carousel.svelte';
 	import { playing } from '#lib/states/playing.svelte.ts';
+	import Snowfall from '../snowfall.svelte';
 
 	let innerWidth = $state(0);
 
@@ -17,7 +18,7 @@
 <svelte:window bind:innerWidth />
 
 <Section>
-	<div class="main" style:opacity={playing.value ? 0.3 : 1} style:z-index={playing.value ? 0 : 1}>
+	<div class="main" style:opacity={playing.value ? 0.3 : 1}>
 		<p class="name">{$_('name')}</p>
 
 		<div class="links-row">
@@ -33,6 +34,8 @@
 	{#if innerWidth > 1024}
 		<Snake />
 	{/if}
+
+	<Snowfall />
 </Section>
 
 <style>
