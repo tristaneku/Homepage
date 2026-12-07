@@ -35,8 +35,8 @@
 <style>
 	.section {
 		height: 100vh;
+		width: 100vw;
 		position: relative;
-		width: 100%;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;

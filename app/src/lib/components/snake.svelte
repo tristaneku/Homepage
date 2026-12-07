@@ -314,7 +314,8 @@
 
 	canvas {
 		position: absolute;
-		inset: 0;
+		height: 100dh;
+		width: 100vw;
 		transition: opacity 0.4s ease 0.4s;
 		pointer-events: none;
 
