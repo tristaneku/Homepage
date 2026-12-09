@@ -77,10 +77,10 @@
 		if (e.key.startsWith('Arrow')) e.preventDefault();
 		if (!pressable) return;
 
-		if (e.key === 'ArrowUp' && velocity[1] == 0) velocity = [0, -1];
-		else if (e.key === 'ArrowDown' && velocity[1] == 0) velocity = [0, 1];
-		else if (e.key === 'ArrowLeft' && velocity[0] == 0) velocity = [-1, 0];
-		else if (e.key === 'ArrowRight' && velocity[0] == 0) velocity = [1, 0];
+		if ((e.key == 'ArrowUp' || e.key == 'w') && velocity[1] == 0) velocity = [0, -1];
+		else if ((e.key == 'ArrowDown' || e.key == 's') && velocity[1] == 0) velocity = [0, 1];
+		else if ((e.key == 'ArrowLeft' || e.key == 'a') && velocity[0] == 0) velocity = [-1, 0];
+		else if ((e.key == 'ArrowRight' || e.key == 'd') && velocity[0] == 0) velocity = [1, 0];
 		else return;
 
 		playSound('move');
