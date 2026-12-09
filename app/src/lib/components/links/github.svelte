@@ -5,6 +5,16 @@
 	import avatar from '#lib/assets/avatar.png';
 	import starstruck from '#lib/assets/github/starstruck.png';
 	import pullshark from '#lib/assets/github/pullshark.png';
+
+	let followers = $state('0');
+	let following = $state('0');
+
+	fetch('/api/profile?name=github')
+		.then((result) => result.json())
+		.then((value) => {
+			followers = value.followers;
+			following = value.following;
+		});
 </script>
 
 <BaseLink url="https://github.com/tristaneku" label={$_('github')}>
@@ -19,8 +29,8 @@
 				</div>
 
 				<div class="follow">
-					<p>11 <span>{$_('follower')}</span></p>
-					<p>10 <span>{$_('following')}</span></p>
+					<p>{followers} <span>{$_('followers')}</span></p>
+					<p>{following} <span>{$_('following')}</span></p>
 				</div>
 			</div>
 		</div>
