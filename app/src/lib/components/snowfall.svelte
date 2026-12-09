@@ -101,7 +101,7 @@
 	canvas {
 		position: absolute;
 		pointer-events: none;
-		height: 100dh;
+		height: 100vh;
 		width: 100vw;
 		transition: opacity 0.4s ease;
 	}
