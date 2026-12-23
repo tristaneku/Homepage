@@ -4,13 +4,22 @@ on:
   push:
     branches: [ "main" ]
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
-
   build:
-
     runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v4
-    - name: Build the Docker image
-      run: docker build . --tag homepage:$(date +%s)
+
+    - name: Login to GHCR
+      run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+    - name: Build the image
+      run: docker build . --tag ghcr.io/${{ github.repository_owner }}/homepage:latest
+
+    - name: Deploy the image
+      run: docker push ghcr.io/${{ github.repository_owner }}/homepage:latest
