@@ -97,6 +97,8 @@
 		setClock(10);
 
 		starting = true;
+		hideCursor();
+
 		setTimeout(() => (starting = false), 1000);
 		window.scrollTo({ top: 0, behavior: 'smooth' });
 	}
@@ -236,6 +238,7 @@
 		snakeBody = [[Math.floor((columns * 3) / 4) * cell, 0]];
 		food = [Math.floor(columns / 4) * cell, Math.floor((rows * 3) / 4) * cell];
 
+		showCursor();
 		setClock(5);
 	}
 
@@ -258,9 +261,18 @@
 	function stop() {
 		if (!playing.value || ending || starting) return;
 
+		showCursor();
 		ending = true;
 		pressable = false;
 		restart();
+	}
+
+	function hideCursor() {
+		document.body.style.cursor = 'none';
+	}
+
+	function showCursor() {
+		document.body.style.cursor = 'auto';
 	}
 
 	onMount(() => {
@@ -286,11 +298,6 @@
 			clearInterval(clock);
 			synth?.dispose();
 		};
-	});
-
-	$effect(() => {
-		document.body.style.cursor = playing.value ? 'none' : 'auto';
-		return () => (document.body.style.cursor = 'auto');
 	});
 </script>
 
