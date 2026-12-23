@@ -21,5 +21,18 @@ jobs:
     - name: Build the image
       run: docker build . --tag ghcr.io/${{ github.repository_owner }}/homepage:latest
 
-    - name: Deploy the image
+    - name: Prepare the image
       run: docker push ghcr.io/${{ github.repository_owner }}/homepage:latest
+
+    - name: Deploy the image
+      env:
+        SSH_KEY: ${{secrets.PLAYGROUND_VPS_SSH_KEY}}
+      run: |
+        mkdir -p ~/.ssh
+        echo "$SSH_KEY" > ~/.ssh/id_ed25519
+        chmod 600 ~/.ssh/id_ed25519
+
+        ssh-keyscan -H "heubnr.de" >> ~/.ssh/known_hosts
+
+        ssh "playground@heubnr.de" \
+          "cd ~/services && docker compose pull homepage && docker compose up -d homepage"
