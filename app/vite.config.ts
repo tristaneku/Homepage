@@ -1,7 +1,7 @@
 import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
-import { conductor } from './src/lib/conductor/plugin.ts';
+import { conductor } from './src/conductor/plugin.ts';
 
 export default defineConfig({
 	plugins: [
