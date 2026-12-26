@@ -30,4 +30,4 @@ ENV DB_FILE=file:/data/local.db
 
 EXPOSE 3000
 
-CMD ["node", "build"]
+CMD ["node", "./build/server.js"]
