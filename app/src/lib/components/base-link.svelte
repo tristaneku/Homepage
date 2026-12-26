@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { playing } from '#lib/states/playing.svelte.ts';
 	import { onMount, type Snippet } from 'svelte';
 	import { cubicOut } from 'svelte/easing';
 
@@ -37,7 +38,7 @@
 </script>
 
 <div class="link">
-	<a href={url} onmouseenter={onMouseEnter} onmouseleave={onMouseLeave}>{label}</a>
+	<a href={url} onmouseenter={onMouseEnter} onmouseleave={onMouseLeave} inert={playing.value}>{label}</a>
 
 	{#if popover && showPopover}
 		<div class="popover" transition:flyIn>
