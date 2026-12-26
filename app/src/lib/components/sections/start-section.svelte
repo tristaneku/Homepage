@@ -18,7 +18,11 @@
 <svelte:window bind:innerWidth />
 
 <Section>
-	<div class="main" style:opacity={playing.value ? 0.3 : 1}>
+	{#if innerWidth > 1024}
+		<Snake />
+	{/if}
+
+	<div class="main" style:opacity={playing.value ? 0.3 : 1} style:z-index={playing.value ? -1 : 1}>
 		<p class="name">{$_('name')}</p>
 
 		<div class="links-row">
@@ -29,10 +33,6 @@
 
 	{#if innerWidth > 1024}
 		<TipCarousel />
-	{/if}
-
-	{#if innerWidth > 1024}
-		<Snake />
 	{/if}
 
 	<Snowfall />
