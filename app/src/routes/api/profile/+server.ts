@@ -5,7 +5,7 @@ import { error } from '@sveltejs/kit';
 export async function GET({ url }) {
 	const name = url.searchParams.get('name') as ProfileName;
 
-	if (!name) return error(400, 'Name is missing.');
+	if (!name) return error(400);
 
 	const profile = await getProfile(name);
 

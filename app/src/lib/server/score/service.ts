@@ -2,8 +2,8 @@ import { desc } from 'drizzle-orm';
 import { scores } from '../db/schema';
 import { db } from '../db/service';
 
-export async function saveScore(score: number) {
-	await db.insert(scores).values({ score });
+export function saveScore(score: number) {
+	return db.insert(scores).values({ score });
 }
 
 export async function getHighscore() {
