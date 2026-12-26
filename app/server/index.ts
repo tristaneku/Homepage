@@ -1,7 +1,7 @@
-import { startConductor } from './service.js';
 import { createServer } from 'node:http';
-// @ts-ignore is bundled with build
+// @ts-ignore It is bundled later with the handler in the build folder.
 import { handler } from './handler.js';
+import { startConductor } from '#lib/conductor/service.js';
 
 const server = createServer(handler);
 startConductor(server);

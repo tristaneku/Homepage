@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { BodiesSchema } from '#lib/conductor/schema.ts';
 	import { playing } from '#lib/states/playing.svelte.ts';
 	import type { UUID } from 'crypto';
 	import type { Socket } from 'socket.io-client';
@@ -6,7 +7,6 @@
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import * as Tone from 'tone';
-	import { BodiesSchema } from '../../conductor/schema';
 
 	let ending = false;
 	let starting = false;

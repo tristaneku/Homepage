@@ -8,7 +8,7 @@
 		"lint": "prettier --write . && eslint .",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"build": "vite build",
-		"preview": "vite preview",
+		"preview": "node ./build/server.js",
 		"db:push": "npx drizzle-kit push",
 		"db:generate": "npx drizzle-kit generate"
 	},
