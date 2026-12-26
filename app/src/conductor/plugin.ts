@@ -1,9 +1,10 @@
 import type { Plugin } from 'vite';
 import { startConductor } from './service';
+import type { Server } from 'node:http';
 
-export const webSocketDev: Plugin = {
-	name: 'web-socket-dev',
+export const conductor: Plugin = {
+	name: 'conductor',
 	configureServer({ httpServer }) {
-		if (httpServer) startConductor(httpServer);
+		if (httpServer) startConductor(httpServer as Server);
 	}
 };
