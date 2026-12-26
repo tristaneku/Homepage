@@ -1,5 +1,9 @@
 <script lang="ts">
+	import { BodiesSchema } from '#lib/conductor/schema.ts';
 	import { playing } from '#lib/states/playing.svelte.ts';
+	import type { UUID } from 'crypto';
+	import type { Socket } from 'socket.io-client';
+	import { io } from 'socket.io-client';
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import * as Tone from 'tone';
@@ -28,9 +32,13 @@
 
 	let overlayCovered = $derived(food[1] < 5 * cell || snakeBody[0][1] < 5 * cell);
 
+	let socket: Socket;
+	let token: UUID;
+	let onlineBodies: number[][][] = [];
+
 	let pressable = true;
 
-	let clock: ReturnType<typeof setInterval>;
+	let ticks = 0;
 
 	let score = $state(0);
 	let localHighscore = $state(0);
@@ -94,7 +102,6 @@
 		if (playing.value || ending || starting) return;
 
 		playing.value = true;
-		setClock(10);
 
 		starting = true;
 		hideCursor();
@@ -141,6 +148,30 @@
 		} catch (e) {
 			console.error("Couldn't fetch the highscore:", e);
 		}
+	}
+
+	function connectOnlineSocket() {
+		socket = io();
+		token = crypto.randomUUID();
+
+		socket.on('bodies', (res) => {
+			const { success, data } = BodiesSchema.safeParse(res);
+			if (!success) return;
+
+			onlineBodies = data;
+		});
+	}
+
+	function moveOnlineBody() {
+		if (!socket || !playing.value) return;
+
+		socket.emit('move', { token, body: snakeBody });
+	}
+
+	function disapearOnlineBody() {
+		if (!socket) return;
+
+		socket.emit('disapear', token);
 	}
 
 	function placeFood() {
@@ -196,6 +227,8 @@
 			placeFood();
 		} else snakeBody.pop();
 
+		moveOnlineBody();
+
 		pressable = true;
 	}
 
@@ -211,6 +244,17 @@
 			canvasContext.fillRect(x, y, blockSize, blockSize);
 		}
 
+		if (!playing.value) {
+			for (const [i, body] of onlineBodies.entries()) {
+				const hue = 100 + (i / onlineBodies.length) * 200;
+				canvasContext.fillStyle = `hsl(${hue} 72% 68% / 0.2)`;
+
+				for (const [x, y] of body) {
+					canvasContext.fillRect(x, y, blockSize, blockSize);
+				}
+			}
+		}
+
 		const [foodX, foodY] = food;
 
 		canvasContext.fillStyle = '#ebebad';
@@ -218,14 +262,17 @@
 	}
 
 	function tick() {
-		move();
+		ticks++;
+		if (!ending && (playing.value || ticks % 2 === 0)) move();
 		render();
 	}
 
-	function setClock(fps: number) {
-		clearInterval(clock);
-		tick();
-		clock = setInterval(tick, 1000 / fps);
+	function hideCursor() {
+		document.body.style.cursor = 'none';
+	}
+
+	function showCursor() {
+		document.body.style.cursor = 'auto';
 	}
 
 	function reset() {
@@ -239,21 +286,24 @@
 		food = [Math.floor(columns / 4) * cell, Math.floor((rows * 3) / 4) * cell];
 
 		showCursor();
-		setClock(5);
 	}
 
 	async function restart() {
-		saveHighscore();
-
 		await canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished;
 		reset();
 		canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 200, fill: 'forwards' });
 	}
 
+	function update() {
+		disapearOnlineBody();
+		saveHighscore();
+	}
+
 	function finish() {
 		ending = true;
 		pressable = false;
-		clearInterval(clock);
+
+		update();
 
 		setTimeout(() => restart(), 2000);
 	}
@@ -261,18 +311,13 @@
 	function stop() {
 		if (!playing.value || ending || starting) return;
 
-		showCursor();
 		ending = true;
 		pressable = false;
+
+		update();
+		showCursor();
+
 		restart();
-	}
-
-	function hideCursor() {
-		document.body.style.cursor = 'none';
-	}
-
-	function showCursor() {
-		document.body.style.cursor = 'auto';
 	}
 
 	onMount(() => {
@@ -290,12 +335,16 @@
 		const limiter = new Tone.Limiter(-3).toDestination();
 		synth.connect(limiter);
 
+		connectOnlineSocket();
 		getHighscore();
 
 		reset();
 
+		const clock = setInterval(tick, 100);
+
 		return () => {
 			clearInterval(clock);
+			socket?.disconnect();
 			synth?.dispose();
 		};
 	});
