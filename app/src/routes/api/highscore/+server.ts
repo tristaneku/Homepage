@@ -1,4 +1,5 @@
-import { getHighscore, saveScore } from '#lib/server/score.js';
+import { ScoreSchema } from '#lib/server/score/schema.js';
+import { getHighscore, saveScore } from '#lib/server/score/service.ts';
 
 export async function GET() {
 	const highscore = await getHighscore();
@@ -7,7 +8,9 @@ export async function GET() {
 }
 
 export async function POST({ request }) {
-	const { score } = await request.json();
+	const data = await request.json();
+
+	const { score } = ScoreSchema.parse(data);
 
 	await saveScore(score);
 	return Response.json({ ok: true });
