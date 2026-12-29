@@ -7,7 +7,10 @@
 	"following": "Following",
 	"email": "E-Mail",
 	"about_me": "Über mich",
-	"about_text": "ich heiße Tristan, bin 18 Jahre alt, Schüler aus Bayern und bastle für mein Leben gerne an digitalen Projekten. Viele kennen mich unter dem Pseudonym Neku.",
+	"about_text": {
+		"1": "ich heiße Tristan, bin",
+		"2": "Jahre alt, Schüler aus Bayern und bastle für mein Leben gerne an digitalen Projekten. Viele kennen mich unter dem Pseudonym Neku."
+	},
 	"just_contact_me": {
 		"1": "Du möchtest mich kontaktieren? :3c",
 		"2": "Dann",

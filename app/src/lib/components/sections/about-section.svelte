@@ -7,7 +7,9 @@
 	<p class="heading">{$_('about_me')}</p>
 	<p class="text">
 		{$_('hey')},
-		{$_('about_text')}
+		{$_('about_text.1')}
+		{Math.floor((new Date().getTime() - new Date('2008-03-09').getTime()) / (1000 * 60 * 60 * 24 * 365.2425))}
+		{$_('about_text.2')}
 		<br />
 		{$_('just_contact_me.1')}
 		{$_('just_contact_me.2')}

@@ -7,7 +7,10 @@
 	"following": "following",
 	"email": "Email",
 	"about_me": "About me",
-	"about_text": "my name is Tristan, I’m 18 years old, a student from Bavaria, and I absolutely love tinkering with digital projects. Many people know me by the pseudonym Neku.",
+	"about_text": {
+		"1": "my name is Tristan, I’m",
+		"2": "years old, a student from Bavaria, and I absolutely love tinkering with digital projects. Many people know me by the pseudonym Neku."
+	},
 	"just_contact_me": {
 		"1": "Want to slide into my DMs? :3c",
 		"2": "Then just",
